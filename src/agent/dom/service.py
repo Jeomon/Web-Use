@@ -318,7 +318,7 @@ class DOM:
         sibling_pos: dict[int, int] = {}
         tag_count: dict[tuple[int, str], int] = {}  # (parent_idx, tag) -> count so far
         for i, p in enumerate(node_parent):
-            if p < 0:
+            if p < 0 or (i < len(node_types) and node_types[i] != 1):
                 continue
             tag_i = s(node_names[i]).lower() if i < len(node_names) else ''
             if not tag_i or tag_i.startswith('#'):
